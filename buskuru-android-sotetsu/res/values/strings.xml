@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+	<!-- アプリケーション -->
+    <string name="app_name">バスくる for 相鉄</string>
+    <string name="copyright">Copyright (c) 2011 BobTabo. All Rights Reserved.</string>
+	<string name="new_version_info">バージョンアップしました。\n最新版に更新して下さい。</string>
+    
+	<!-- サーバ接続 -->
+    <string name="sotetsu_station">http://sotetsu-bus.bus-location.jp/blsys/navi?VID=sss&amp;EID=sl&amp;RID={0}&amp;KWD={1}&amp;LCK=&amp;PRM=</string>
+    <string name="sotetsu_station_search">http://sotetsu-bus.bus-location.jp/blsys/navi?VID=lsc&amp;EID=nt&amp;PRM=&amp;DSMK={0}&amp;ASMK={1}&amp;CTYP=0</string>
+    <string name="sotetsu_station_id_search">http://sotetsu-bus.bus-location.jp/blsys/navi?VID=ssc&amp;EID=nt&amp;FSN=0&amp;PRM=&amp;DSN={0}&amp;ASN={1}</string>
+    <string name="sotetsu_navigation">http://sotetsu-bus.bus-location.jp/blsys/navi?VID=lsc&amp;EID=nt&amp;PRM=&amp;DSN={0}&amp;ASN={1}&amp;DSMK={2}&amp;ASMK={3}&amp;CTYP=0</string>
+    <string name="sotetsu_time_station">http://sotetsu.ekiworld.net/bus/dia/gojyuon/gojyuon_{0}.html</string>
+    <string name="sotetsu_time_url">http://sotetsu.ekiworld.net/bus/dia/teiryujo/teiryujo{0}.html</string>
+    <string name="sotetsu_time_bus_url">http://sotetsu.ekiworld.net/bus/dia/jikoku/jikoku{0}.html</string>
+    <string name="play_store_url">https://play.google.com/store/apps/details?id=org.buskuru.sotetsu</string>
+    <string name="market_url">market://details?id=org.buskuru.sotetsu</string>
+ 
+    <!-- アラート通知設定 -->
+    <string name="category_title">通知予約設定</string>
+
+    <string name="key_notice_preference">key_notice</string>
+    <string name="notice_title">接近情報を通知する</string>
+    <string name="notice_summary">notice_summary</string>
+    
+    <string name="key_list_preference">key_list</string>
+    <string name="pref_screen">pref</string>
+    <string name="list_title">通知間隔</string>
+    <string name="list_summary">list_summary</string>
+    <string name="list_dialogtitle">通知間隔</string>
+	
+	<string name="key_notice_target_preference">key_notice_target</string>
+	<string name="notice_target_title">接近情報の監視対象設定</string>
+	
+	<string name="key_monitor_preference">key_monitor</string>
+	<string name="monitor_title">接近情報の監視時間設定</string>
+
+    <string name="key_notice_holiday_preference">key_notice_holiday</string>
+    <string name="notice_holiday_title">土日祝も監視する</string>
+    <string name="notice_holiday_summary">holiday_summary</string>
+    
+    <string name="category_title_2">バージョン情報</string>
+	<string name="key_version_preference">key_version</string>
+	
+    <!-- Admob -->
+    <string name="ad_unit_id">ca-app-pub-6138499036075105/6135523071</string>
+    <string name="ad_unit_id_interstitial">ca-app-pub-6138499036075105/3018208671</string>
+</resources>
