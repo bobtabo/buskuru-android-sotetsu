@@ -1,6 +1,6 @@
 /*
  * BusKuru is a Busnavi program developed by BobTabo.
- * 
+ *
  * Copyright (c) 2011 BobTabo. All Rights Reserved.
  */
 package org.buskuru.sotetsu.activity;
@@ -11,12 +11,16 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.buskuru.sotetsu.BusNaviApplication;
 import org.buskuru.sotetsu.R;
 import org.buskuru.sotetsu.annotation.UseMenu;
 import org.buskuru.sotetsu.listener.AdListener;
 import org.buskuru.sotetsu.util.MapUtil;
 import org.buskuru.sotetsu.util.StringUtil;
-import org.buskuru.sotetsu.BusNaviApplication;
+
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.InterstitialAd;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -33,13 +37,9 @@ import android.view.Window;
 import android.widget.Button;
 import android.widget.LinearLayout;
 
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.InterstitialAd;
-
 /**
  * アクティビティを管理するクラスです。
- * 
+ *
  * @author <a href="mailto:nagashiba@adv-co.com">Satoshi Nagashiba</a>
  * @version $Revision: 449 $ $Date: 2015-02-01 01:22:09 +0900 (日, 01 2 2015) $
  */
@@ -66,8 +66,8 @@ public class ParentActivityGroup extends ActivityGroup implements OnClickListene
 	}
 
 	/**
-	 * アクティビティを表示すます。
-	 * 
+	 * アクティビティを表示します。
+	 *
 	 * @param activityClass
 	 *            アクティビティクラス
 	 * @param flags
@@ -78,8 +78,8 @@ public class ParentActivityGroup extends ActivityGroup implements OnClickListene
 	}
 
 	/**
-	 * アクティビティを表示すます。
-	 * 
+	 * アクティビティを表示します。
+	 *
 	 * @param activityClass
 	 *            アクティビティクラス
 	 * @param flags
@@ -97,8 +97,8 @@ public class ParentActivityGroup extends ActivityGroup implements OnClickListene
 	}
 
 	/**
-	 * アクティビティを表示すます。
-	 * 
+	 * アクティビティを表示します。
+	 *
 	 * @param activityClass
 	 *            アクティビティクラス
 	 * @param flags
