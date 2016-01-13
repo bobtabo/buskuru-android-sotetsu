@@ -1,6 +1,6 @@
 /*
  * BusKuru is a Busnavi program developed by BobTabo.
- * 
+ *
  * Copyright (c) 2011 BobTabo. All Rights Reserved.
  */
 package org.buskuru.sotetsu;
@@ -11,13 +11,15 @@ import java.io.Serializable;
 import java.util.LinkedList;
 import java.util.List;
 
-import org.buskuru.sotetsu.R;
 import org.buskuru.sotetsu.dto.RouteDto;
 import org.buskuru.sotetsu.dto.StationFromToDto;
 import org.buskuru.sotetsu.dto.TimeTableDto;
 import org.buskuru.sotetsu.service.AccessNoticeService;
 import org.buskuru.sotetsu.util.NumberUtil;
 import org.buskuru.sotetsu.util.StringUtil;
+
+import com.google.android.gms.analytics.GoogleAnalytics;
+import com.google.android.gms.analytics.Tracker;
 
 import android.app.Activity;
 import android.app.Application;
@@ -27,7 +29,7 @@ import android.preference.PreferenceManager;
 
 /**
  * バスナビアプリケーションクラスです。
- * 
+ *
  * @author <a href="mailto:nagashiba@adv-co.com">Satoshi Nagashiba</a>
  * @version $Revision: 449 $ $Date: 2015-02-01 01:22:09 +0900 (日, 01 2 2015) $
  */
@@ -50,6 +52,9 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/** １つ前に実行されたアクティビティ */
 	private Activity target = null;
+
+	/** Google Analytics Tracker */
+	private Tracker tracker;
 
 	/** 停留所検索であることを意味します */
 	public boolean fromRoute = false;
@@ -88,7 +93,7 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/**
 	 * 経路情報を取得します。
-	 * 
+	 *
 	 * @return 経路情報
 	 */
 	public RouteDto getRouteDto() {
@@ -97,7 +102,7 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/**
 	 * 経路情報（時刻表）を取得します。
-	 * 
+	 *
 	 * @return 経路情報（時刻表）
 	 */
 	public RouteDto getRouteTimeDto() {
@@ -106,7 +111,7 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/**
 	 * バス停情報を取得します。
-	 * 
+	 *
 	 * @return stationFromToDto バス停情報
 	 */
 	public StationFromToDto getStationFromToDto() {
@@ -115,7 +120,7 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/**
 	 * 時刻表情報を取得します。
-	 * 
+	 *
 	 * @return timeTableDto 時刻表情報
 	 */
 	public TimeTableDto getTimeTableDto() {
@@ -124,7 +129,7 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/**
 	 * １つ前に処理されたアクティビティを取得します。
-	 * 
+	 *
 	 * @return target １つ前に処理されたアクティビティ
 	 */
 	public Activity getTarget() {
@@ -133,7 +138,7 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/**
 	 * １つ前に処理されたアクティビティを設定します。
-	 * 
+	 *
 	 * @param target
 	 *            １つ前に処理されたアクティビティ
 	 */
@@ -143,7 +148,7 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/**
 	 * １つ前に処理されたアクティビティクラスを取得します。
-	 * 
+	 *
 	 * @return targetClass １つ前に処理されたアクティビティクラス
 	 */
 	public Class<?> getTargetClass() {
@@ -152,7 +157,7 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/**
 	 * １つ前に処理されたアクティビティクラス名を取得します。
-	 * 
+	 *
 	 * @return targetClassName １つ前に処理されたアクティビティクラス名
 	 */
 	public String getTargetClassName() {
@@ -161,7 +166,7 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/**
 	 * バス会社IDを取得します。
-	 * 
+	 *
 	 * @return バス会社ID
 	 */
 	public Integer getBusId() {
@@ -170,7 +175,7 @@ public class BusNaviApplication extends Application implements Constants {
 
 	/**
 	 * バス会社名を取得します。
-	 * 
+	 *
 	 * @param busId
 	 *            バス会社ID
 	 * @return バス会社名
@@ -204,6 +209,19 @@ public class BusNaviApplication extends Application implements Constants {
 		fromRoute = false;
 		fromTimeTable = false;
 	}
+
+	/**
+	 * Google Analytics Tracker を取得します。
+	 *
+	 * @return Google Analytics Tracker
+	 */
+	public synchronized Tracker getTracker() {
+        if (tracker == null) {
+            GoogleAnalytics analytics = GoogleAnalytics.getInstance(this);
+            tracker = analytics.newTracker(R.string.ga_trackingId);
+        }
+        return tracker;
+    }
 
 	/**
 	 * バス情報のインナークラスです。
